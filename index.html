@@ -253,7 +253,7 @@ img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -
 
 <section id="videos" class="hidden">
   <h2 class="sr-only">Vidéos drone et nature</h2>
-  <div class="video-grid"><div class="video-item portrait" onclick="openVideoLightbox('videos/saint-lary.mp4','fichier',this)"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Un week-end à Saint-Lary</span></div></div></div>
+  <div class="video-grid"><div class="video-item portrait" data-apercu="/videos/saint-lary.avif" onclick="openVideoLightbox('videos/saint-lary.mp4','fichier',this)"><img src="/videos/saint-lary.avif" alt="Un week-end à Saint-Lary" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Un week-end à Saint-Lary</span></div></div><div class="video-item portrait" data-apercu="/videos/lac-de-bastan.avif" onclick="openVideoLightbox('videos/lac-de-bastan.mp4','fichier',this)"><img src="/videos/lac-de-bastan.avif" alt="Au-dessus de Saint-Lary" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Au-dessus de Saint-Lary</span></div></div><div class="video-item portrait" data-apercu="/videos/pointe-des-chateaux.avif" onclick="openVideoLightbox('videos/pointe-des-chateaux.mp4','fichier',this)"><img src="/videos/pointe-des-chateaux.avif" alt="Pointe des Châteaux, Guadeloupe" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Pointe des Châteaux, Guadeloupe</span></div></div><div class="video-item portrait" data-apercu="/videos/la-mongie.avif" onclick="openVideoLightbox('videos/la-mongie.mp4','fichier',this)"><img src="/videos/la-mongie.avif" alt="Retour de La Mongie" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Retour de La Mongie</span></div></div></div>
 </section>
 
 <section id="evenements" class="hidden">
@@ -426,7 +426,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ge
 </div>
 <div class="video-lightbox" id="video-lightbox">
   <button class="lightbox-close" onclick="closeVideoLightbox()" aria-label="Fermer">&#10005;</button>
-  <div class="video-lightbox-inner" id="vlb-inner"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son">&#128263;</button></div></div>
+  <div class="video-lightbox-inner" id="vlb-inner"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button></div></div>
 </div>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -572,7 +572,7 @@ function showSection(id,updateHash){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function sectionFromHash(){var h=(location.hash||'').replace('#','');return sections.indexOf(h)!==-1?h:'photos';}
-function basculerSon(){var v=document.getElementById('vlb-video'),b=document.getElementById('vlb-son');if(!v)return;v.muted=!v.muted;b.innerHTML=v.muted?'&#128263;':'&#128266;';b.setAttribute('aria-label',v.muted?'Activer le son':'Couper le son');}
+function basculerSon(){var v=document.getElementById('vlb-video'),b=document.getElementById('vlb-son');if(!v)return;v.muted=!v.muted;b.innerHTML=v.muted?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.setAttribute('aria-label',v.muted?'Activer le son':'Couper le son');}
 function openVideoLightbox(id,source,item){if(!id)return;
   var ip=item.classList.contains('portrait'),inn=document.getElementById('vlb-inner'),rat=document.getElementById('vlb-ratio'),
       ifr=document.getElementById('vlb-iframe'),vid=document.getElementById('vlb-video'),son=document.getElementById('vlb-son');
@@ -582,8 +582,8 @@ function openVideoLightbox(id,source,item){if(!id)return;
   if(loc){
     ifr.style.display='none'; ifr.removeAttribute('src');
     vid.style.display='block'; son.style.display='flex';
-    vid.muted=true; son.innerHTML='&#128263;';
-    vid.src='/'+id; vid.currentTime=0;
+    vid.muted=true; son.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+    vid.src='/'+id; vid.currentTime=0; if(item.dataset.apercu){vid.setAttribute('poster',item.dataset.apercu);}else{vid.removeAttribute('poster');}
     var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){});
   } else {
     vid.style.display='none'; vid.pause(); vid.removeAttribute('src');
