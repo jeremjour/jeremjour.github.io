@@ -295,9 +295,31 @@
   "videos": [
     {
       "id": "videos/saint-lary.mp4",
+      "apercu": "videos/saint-lary.avif",
       "source": "fichier",
       "format": "portrait",
       "label": "Un week-end à Saint-Lary"
+    },
+    {
+      "id": "videos/lac-de-bastan.mp4",
+      "apercu": "videos/lac-de-bastan.avif",
+      "source": "fichier",
+      "format": "portrait",
+      "label": "Au-dessus de Saint-Lary"
+    },
+    {
+      "id": "videos/pointe-des-chateaux.mp4",
+      "apercu": "videos/pointe-des-chateaux.avif",
+      "source": "fichier",
+      "format": "portrait",
+      "label": "Pointe des Châteaux, Guadeloupe"
+    },
+    {
+      "id": "videos/la-mongie.mp4",
+      "apercu": "videos/la-mongie.avif",
+      "source": "fichier",
+      "format": "portrait",
+      "label": "Retour de La Mongie"
     }
   ]
 }

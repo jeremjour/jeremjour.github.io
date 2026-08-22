@@ -238,7 +238,9 @@ def page_accueil(cfg):
     vids = cfg.get('videos', [])
     vid_html = ('<div class="empty-note">Vidéo à venir</div>' if not vids else ''.join(
         f'<div class="video-item {"portrait" if v.get("format")=="portrait" else "landscape"}" '
-        f'onclick="openVideoLightbox(\'{v["id"]}\',\'{v.get("source","youtube")}\',this)"><div class="video-inner">'
+        f'data-apercu="{("/"+v["apercu"]) if v.get("apercu") else ""}" onclick="openVideoLightbox(\'{v["id"]}\',\'{v.get("source","youtube")}\',this)">'
+        + (f'<img src="/{v["apercu"]}" alt="{esc(v.get("label",""))}" loading="lazy">' if v.get("apercu") else '')
+        + f'<div class="video-inner">'
         f'<div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg></div>'
         f'<span class="video-label">{esc(v.get("label",""))}</span></div></div>' for v in vids))
 
@@ -267,7 +269,7 @@ def page_accueil(cfg):
 {LIGHTBOX}
 <div class="video-lightbox" id="video-lightbox">
   <button class="lightbox-close" onclick="closeVideoLightbox()" aria-label="Fermer">&#10005;</button>
-  <div class="video-lightbox-inner" id="vlb-inner"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son">&#128263;</button></div></div>
+  <div class="video-lightbox-inner" id="vlb-inner"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button></div></div>
 </div>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, indent=1)}</script>
 <script>
@@ -290,7 +292,7 @@ function showSection(id,updateHash){{
   window.scrollTo({{top:0,behavior:'smooth'}});
 }}
 function sectionFromHash(){{var h=(location.hash||'').replace('#','');return sections.indexOf(h)!==-1?h:'photos';}}
-function basculerSon(){{var v=document.getElementById('vlb-video'),b=document.getElementById('vlb-son');if(!v)return;v.muted=!v.muted;b.innerHTML=v.muted?'&#128263;':'&#128266;';b.setAttribute('aria-label',v.muted?'Activer le son':'Couper le son');}}
+function basculerSon(){{var v=document.getElementById('vlb-video'),b=document.getElementById('vlb-son');if(!v)return;v.muted=!v.muted;b.innerHTML=v.muted?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.setAttribute('aria-label',v.muted?'Activer le son':'Couper le son');}}
 function openVideoLightbox(id,source,item){{if(!id)return;
   var ip=item.classList.contains('portrait'),inn=document.getElementById('vlb-inner'),rat=document.getElementById('vlb-ratio'),
       ifr=document.getElementById('vlb-iframe'),vid=document.getElementById('vlb-video'),son=document.getElementById('vlb-son');
@@ -300,8 +302,8 @@ function openVideoLightbox(id,source,item){{if(!id)return;
   if(loc){{
     ifr.style.display='none'; ifr.removeAttribute('src');
     vid.style.display='block'; son.style.display='flex';
-    vid.muted=true; son.innerHTML='&#128263;';
-    vid.src='/'+id; vid.currentTime=0;
+    vid.muted=true; son.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+    vid.src='/'+id; vid.currentTime=0; if(item.dataset.apercu){{vid.setAttribute('poster',item.dataset.apercu);}}else{{vid.removeAttribute('poster');}}
     var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){{}});
   }} else {{
     vid.style.display='none'; vid.pause(); vid.removeAttribute('src');
