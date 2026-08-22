@@ -241,7 +241,7 @@ def page_accueil(cfg):
         f'data-apercu="{("/"+v["apercu"]) if v.get("apercu") else ""}" onclick="openVideoLightbox(\'{v["id"]}\',\'{v.get("source","youtube")}\',this)">'
         + (f'<img src="/{v["apercu"]}" alt="{esc(v.get("label",""))}" loading="lazy">' if v.get("apercu") else '')
         + f'<div class="video-inner">'
-        f'<div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg></div>'
+        f'<div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill=\"#111110\"><polygon points="3,1 13,7 3,13"/></svg></div>'
         f'<span class="video-label">{esc(v.get("label",""))}</span></div></div>' for v in vids))
 
     html = head(cfg, s['titre'], s['description'], s['url'] + '/')
