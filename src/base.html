@@ -149,13 +149,13 @@ section.hidden { display: none; }
 .video-item.portrait .video-inner, .video-item.landscape .video-inner { position: absolute; inset: 0; }
 @media (max-width: 900px) { .video-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; } }
 @media (max-width: 600px) {  }
-.video-item:hover .video-play { background: var(--text); }
+.video-item:hover .video-play { background: rgba(255,255,255,0.92); }
 .video-item:hover .video-play svg { fill: #fff; }
-.video-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: var(--bg2); transition: background 0.3s; }
-.video-item:hover .video-inner { background: var(--hover); }
-.video-play { width: 44px; height: 44px; border: 1px solid var(--text); display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+.video-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: linear-gradient(to bottom, rgba(0,0,0,0.10), rgba(0,0,0,0.35)); transition: background 0.3s; }
+.video-item:hover .video-item:hover .video-inner { background: linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(0,0,0,0.25)); }
+.video-play { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
 .video-play svg { fill: var(--text); margin-left: 3px; transition: fill 0.3s; }
-.video-label { font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 0 0.8rem; }
+.video-label { font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; text-align: center; padding: 0 0.8rem;  text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
 .contact-inner { max-width: 100%; }
 .contact-hero { position: relative; width: 100%; min-height: 360px; margin-bottom: 0; overflow: hidden; display: flex; align-items: flex-end; padding: 2.5rem; background: var(--bg2); }
 .contact-hero-bg { position: absolute; inset: 0; background-image: url('contact-bg.jpg'); background-size: cover; background-position: top; transition: transform 0.8s ease; }
