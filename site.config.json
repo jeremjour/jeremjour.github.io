@@ -294,8 +294,8 @@
   ],
   "videos": [
     {
-      "id": "DVoRBICDWcO",
-      "source": "instagram",
+      "id": "videos/saint-lary.mp4",
+      "source": "fichier",
       "format": "portrait",
       "label": "Un week-end à Saint-Lary"
     }
