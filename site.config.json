@@ -292,5 +292,12 @@
       "alt": "Madame Loyal au Sonora, Bordeaux, juin 2025 — photographie de concert (4/4)"
     }
   ],
-  "videos": []
+  "videos": [
+    {
+      "id": "DVoRBICDWcO",
+      "source": "instagram",
+      "format": "portrait",
+      "label": "Un week-end à Saint-Lary"
+    }
+  ]
 }

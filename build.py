@@ -238,7 +238,7 @@ def page_accueil(cfg):
     vids = cfg.get('videos', [])
     vid_html = ('<div class="empty-note">Vidéo à venir</div>' if not vids else ''.join(
         f'<div class="video-item {"portrait" if v.get("format")=="portrait" else "landscape"}" '
-        f'onclick="openVideoLightbox(\'{v["id"]}\',this)"><div class="video-inner">'
+        f'onclick="openVideoLightbox(\'{v["id"]}\',\'{v.get("source","youtube")}\',this)"><div class="video-inner">'
         f'<div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3,1 13,7 3,13"/></svg></div>'
         f'<span class="video-label">{esc(v.get("label",""))}</span></div></div>' for v in vids))
 
@@ -290,7 +290,7 @@ function showSection(id,updateHash){{
   window.scrollTo({{top:0,behavior:'smooth'}});
 }}
 function sectionFromHash(){{var h=(location.hash||'').replace('#','');return sections.indexOf(h)!==-1?h:'photos';}}
-function openVideoLightbox(id,item){{if(!id)return;var ip=item.classList.contains('portrait'),inn=document.getElementById('vlb-inner'),rat=document.getElementById('vlb-ratio'),ifr=document.getElementById('vlb-iframe');inn.className='video-lightbox-inner'+(ip?' portrait':'');rat.className='video-lightbox-ratio'+(ip?' portrait':'');ifr.src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';document.getElementById('video-lightbox').classList.add('active');document.body.style.overflow='hidden';}}
+function openVideoLightbox(id,source,item){{if(!id)return;var ip=item.classList.contains('portrait'),inn=document.getElementById('vlb-inner'),rat=document.getElementById('vlb-ratio'),ifr=document.getElementById('vlb-iframe');inn.className='video-lightbox-inner'+(ip?' portrait':'');rat.className='video-lightbox-ratio'+(ip?' portrait':'');ifr.src=(source==='instagram')?('https://www.instagram.com/reel/'+id+'/embed'):('https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1');document.getElementById('video-lightbox').classList.add('active');document.body.style.overflow='hidden';}}
 function closeVideoLightbox(){{document.getElementById('video-lightbox').classList.remove('active');document.getElementById('vlb-iframe').src='';document.body.style.overflow='';}}
 document.addEventListener('keydown',function(e){{if(e.key==='Escape')closeVideoLightbox();}});
 (function(){{
