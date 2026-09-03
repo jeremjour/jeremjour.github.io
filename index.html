@@ -125,9 +125,12 @@ footer span { font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 0.
 .video-lightbox-ratio.portrait { padding-bottom: 177.78%; }
 .video-lightbox-ratio video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; background: #000; }
 .video-lightbox-ratio video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: none; display: none; background: #000; }
-.vlb-son { display: none; position: absolute; bottom: 16px; right: 16px; z-index: 4; padding: 0; border: none; background: none; cursor: pointer; color: #fff; line-height: 0; opacity: 0.85; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); transition: opacity 0.25s; }
+.vlb-son { display: none; position: absolute; top: 16px; right: 16px; z-index: 4; padding: 0; border: none; background: none; cursor: pointer; color: #fff; line-height: 0; opacity: 0.85; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); transition: opacity 0.25s; }
 .vlb-son:hover { opacity: 1; }
 .vlb-son svg { display: block; }
+.vlb-insta { display: none; position: absolute; bottom: 16px; right: 16px; z-index: 4; padding: 0; line-height: 0; color: #fff; opacity: 0.85; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); transition: opacity 0.25s; }
+.vlb-insta:hover { opacity: 1; }
+.vlb-insta svg { display: block; }
 .video-lightbox-ratio iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -254,7 +257,7 @@ img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -
 
 <section id="videos" class="hidden">
   <h2 class="sr-only">Vidéos drone et nature</h2>
-  <div class="video-grid"><div class="video-item portrait" data-apercu="/videos/saint-lary.avif" onclick="openVideoLightbox('videos/saint-lary.mp4','fichier',this)"><img src="/videos/saint-lary.avif" alt="Un week-end à Saint-Lary" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill="#111110"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Un week-end à Saint-Lary</span></div></div><div class="video-item portrait" data-apercu="/videos/lac-de-bastan.avif" onclick="openVideoLightbox('videos/lac-de-bastan.mp4','fichier',this)"><img src="/videos/lac-de-bastan.avif" alt="Au-dessus de Saint-Lary" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill="#111110"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Au-dessus de Saint-Lary</span></div></div><div class="video-item portrait" data-apercu="/videos/pointe-des-chateaux.avif" onclick="openVideoLightbox('videos/pointe-des-chateaux.mp4','fichier',this)"><img src="/videos/pointe-des-chateaux.avif" alt="Pointe des Châteaux, Guadeloupe" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill="#111110"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Pointe des Châteaux, Guadeloupe</span></div></div><div class="video-item portrait" data-apercu="/videos/la-mongie.avif" onclick="openVideoLightbox('videos/la-mongie.mp4','fichier',this)"><img src="/videos/la-mongie.avif" alt="Retour de La Mongie" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill="#111110"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Retour de La Mongie</span></div></div></div>
+  <div class="video-grid"><div class="video-item portrait" data-apercu="/videos/saint-lary.avif" data-instagram="https://www.instagram.com/reel/DVoRBICDWcO/" onclick="openVideoLightbox('videos/saint-lary.mp4','fichier',this)"><img src="/videos/saint-lary.avif" alt="Un week-end à Saint-Lary" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill="#111110"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Un week-end à Saint-Lary</span></div></div><div class="video-item portrait" data-apercu="/videos/lac-de-bastan.avif" data-instagram="https://www.instagram.com/reel/DND0ohXNele/" onclick="openVideoLightbox('videos/lac-de-bastan.mp4','fichier',this)"><img src="/videos/lac-de-bastan.avif" alt="Au-dessus de Saint-Lary" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill="#111110"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Au-dessus de Saint-Lary</span></div></div><div class="video-item portrait" data-apercu="/videos/pointe-des-chateaux.avif" data-instagram="https://www.instagram.com/reel/DHTweoNtlor/" onclick="openVideoLightbox('videos/pointe-des-chateaux.mp4','fichier',this)"><img src="/videos/pointe-des-chateaux.avif" alt="Pointe des Châteaux, Guadeloupe" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill="#111110"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Pointe des Châteaux, Guadeloupe</span></div></div><div class="video-item portrait" data-apercu="/videos/la-mongie.avif" data-instagram="https://www.instagram.com/reel/DDfFtFuOgwo/" onclick="openVideoLightbox('videos/la-mongie.mp4','fichier',this)"><img src="/videos/la-mongie.avif" alt="Retour de La Mongie" loading="lazy"><div class="video-inner"><div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill="#111110"><polygon points="3,1 13,7 3,13"/></svg></div><span class="video-label">Retour de La Mongie</span></div></div></div>
 </section>
 
 <section id="evenements" class="hidden">
@@ -427,7 +430,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ge
 </div>
 <div class="video-lightbox" id="video-lightbox">
   <button class="lightbox-close" onclick="closeVideoLightbox()" aria-label="Fermer">&#10005;</button>
-  <div class="video-lightbox-inner" id="vlb-inner"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button></div></div>
+  <div class="video-lightbox-inner" id="vlb-inner"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button><a class="vlb-insta" id="vlb-insta" href="#" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" aria-label="Voir sur Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a></div></div>
 </div>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -576,7 +579,7 @@ function sectionFromHash(){var h=(location.hash||'').replace('#','');return sect
 function basculerSon(){var v=document.getElementById('vlb-video'),b=document.getElementById('vlb-son');if(!v)return;v.muted=!v.muted;b.innerHTML=v.muted?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.setAttribute('aria-label',v.muted?'Activer le son':'Couper le son');}
 function openVideoLightbox(id,source,item){if(!id)return;
   var ip=item.classList.contains('portrait'),inn=document.getElementById('vlb-inner'),rat=document.getElementById('vlb-ratio'),
-      ifr=document.getElementById('vlb-iframe'),vid=document.getElementById('vlb-video'),son=document.getElementById('vlb-son');
+      ifr=document.getElementById('vlb-iframe'),vid=document.getElementById('vlb-video'),son=document.getElementById('vlb-son'),insta=document.getElementById('vlb-insta');
   var ig=(source==='instagram'),loc=(source==='fichier');
   inn.className='video-lightbox-inner'+(ip?' portrait':'')+(ig?' instagram':'');
   rat.className='video-lightbox-ratio'+(ip?' portrait':'')+(ig?' instagram':'');
@@ -585,10 +588,11 @@ function openVideoLightbox(id,source,item){if(!id)return;
     vid.style.display='block'; son.style.display='flex';
     vid.muted=true; son.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
     vid.src='/'+id; vid.currentTime=0; if(item.dataset.apercu){vid.setAttribute('poster',item.dataset.apercu);}else{vid.removeAttribute('poster');}
+    if(item.dataset.instagram){insta.href=item.dataset.instagram;insta.style.display='flex';}else{insta.style.display='none';}
     var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){});
   } else {
     vid.style.display='none'; vid.pause(); vid.removeAttribute('src');
-    son.style.display='none'; ifr.style.display='block';
+    son.style.display='none'; insta.style.display='none'; ifr.style.display='block';
     ifr.src=ig?('https://www.instagram.com/reel/'+id+'/embed'):('https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1');
   }
   document.getElementById('video-lightbox').classList.add('active');document.body.style.overflow='hidden';}
