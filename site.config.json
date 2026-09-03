@@ -298,28 +298,32 @@
       "apercu": "videos/saint-lary.avif",
       "source": "fichier",
       "format": "portrait",
-      "label": "Un week-end à Saint-Lary"
+      "label": "Un week-end à Saint-Lary",
+      "instagram": "https://www.instagram.com/reel/DVoRBICDWcO/"
     },
     {
       "id": "videos/lac-de-bastan.mp4",
       "apercu": "videos/lac-de-bastan.avif",
       "source": "fichier",
       "format": "portrait",
-      "label": "Au-dessus de Saint-Lary"
+      "label": "Au-dessus de Saint-Lary",
+      "instagram": "https://www.instagram.com/reel/DND0ohXNele/"
     },
     {
       "id": "videos/pointe-des-chateaux.mp4",
       "apercu": "videos/pointe-des-chateaux.avif",
       "source": "fichier",
       "format": "portrait",
-      "label": "Pointe des Châteaux, Guadeloupe"
+      "label": "Pointe des Châteaux, Guadeloupe",
+      "instagram": "https://www.instagram.com/reel/DHTweoNtlor/"
     },
     {
       "id": "videos/la-mongie.mp4",
       "apercu": "videos/la-mongie.avif",
       "source": "fichier",
       "format": "portrait",
-      "label": "Retour de La Mongie"
+      "label": "Retour de La Mongie",
+      "instagram": "https://www.instagram.com/reel/DDfFtFuOgwo/"
     }
   ]
 }
