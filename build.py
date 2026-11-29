@@ -327,6 +327,8 @@ function majSon(){{var v=document.getElementById('vlb-video'),b=document.getElem
 function montrerVolume(garder){{var r=document.getElementById('vlb-vol');if(!r)return;r.classList.add('show');clearTimeout(VOL_T);if(!garder)VOL_T=setTimeout(function(){{r.classList.remove('show');}},2500);}}
 function reglerVolume(x){{var v=document.getElementById('vlb-video');if(!v)return;x=parseFloat(x);try{{v.volume=x;}}catch(e){{}}v.muted=(x===0);if(x>0)VOL_LAST=x;majSon();}}
 function basculerSon(){{var v=document.getElementById('vlb-video');if(!v)return;
+  var r=document.getElementById('vlb-vol');
+  if(r&&window.matchMedia('(hover: hover) and (pointer: fine)').matches&&!r.classList.contains('show')){{montrerVolume();return;}}
   if(v.muted||v.volume===0){{v.muted=false;if(v.volume===0){{try{{v.volume=VOL_LAST;}}catch(e){{}}}}}}else{{VOL_LAST=v.volume||VOL_LAST;v.muted=true;}}
   majSon();montrerVolume();}}
 function openVideoLightbox(id,source,item){{if(!id)return;
