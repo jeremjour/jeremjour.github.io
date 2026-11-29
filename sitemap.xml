@@ -1,39 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jeremjour.com/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/ruelle-dans-perast.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/notre-dame-du-rocher.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/lac-noir-durmitor.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/port-de-kotor.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/ruelle-de-dubrovnik.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/eglise-saint-blaise-dubrovnik.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/dubrovnik-croatie.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/dubrovnik.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-04.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-05.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-06.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-drone-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-drone-04.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-sol-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-sol-03.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/sonora-25-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/sonora-25-02.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/sonora-25-03.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/sonora-25-04.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/sonora-25-05.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/sonora-25-06.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/sonora-25-07.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/sonora-25-08.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/madame-loyal-sonora-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/madame-loyal-sonora-02.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/madame-loyal-sonora-03.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/evenements/madame-loyal-sonora-04.avif</image:loc></image:image>
   </url>
   <url>
     <loc>https://jeremjour.com/albums/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/notre-dame-du-rocher.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/dubrovnik.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-drone-05.avif</image:loc></image:image>
   </url>
   <url>
     <loc>https://jeremjour.com/albums/montenegro/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/montenegro-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/ruelle-dans-perast.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/vue-sur-perast.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/notre-dame-du-rocher.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/ile-saint-george.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/ile-saint-george-2.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/lac-noir-durmitor.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/lac-du-durmitor.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/chapelle.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/port-de-kotor.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/vieille-ville-kotor.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/montenegro/vue-sur-kotor.avif</image:loc></image:image>
   </url>
   <url>
     <loc>https://jeremjour.com/albums/croatie/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/ruelle-de-dubrovnik.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/eglise-saint-blaise-dubrovnik.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/eglise-dubrovnik.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/dubrovnik-croatie.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/dubrovnik.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/croatie/dubrovnik-02.avif</image:loc></image:image>
   </url>
   <url>
     <loc>https://jeremjour.com/albums/saint-lary/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-02.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-03.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-04.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-05.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/saint-lary/saint-lary-06.avif</image:loc></image:image>
   </url>
   <url>
     <loc>https://jeremjour.com/albums/islande/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-drone-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-drone-02.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-drone-04.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-drone-05.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-drone-06.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-sol-01.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-sol-02.avif</image:loc></image:image>
+    <image:image><image:loc>https://jeremjour.com/photos/islande/islande-sol-03.avif</image:loc></image:image>
   </url>
 </urlset>
