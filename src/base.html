@@ -197,6 +197,18 @@ footer span { font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 0.
 .vlb-insta:hover { opacity: 1; }
 .vlb-insta svg { display: block; }
 .video-lightbox-ratio iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+/* --- Mobile / iPhone : hauteurs dynamiques (barres Safari) + fermeture toujours visible --- */
+.lightbox-counter, .lightbox-close { top: 1.5rem; top: calc(1.5rem + env(safe-area-inset-top, 0px)); }
+.video-lightbox { overscroll-behavior: contain; }
+.video-lightbox .lightbox-close { position: fixed; top: 6px; top: calc(env(safe-area-inset-top, 0px) + 6px); right: 6px; z-index: 20; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0; font-family: 'Inter', sans-serif; font-size: 1.1rem; letter-spacing: 0; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+.video-lightbox .lightbox-close:hover { color: #fff; }
+@media (max-width: 900px) {
+  .lightbox img { max-height: 90vh; max-height: 90dvh; }
+  .lightbox-img-wrap { max-height: 90vh; max-height: 90dvh; }
+  .lightbox-img-wrap img { max-height: 84vh; max-height: 84dvh; }
+  .video-lightbox-inner.portrait { width: min(calc(78vh * 9 / 16), 92vw); width: min(calc(78dvh * 9 / 16), 92vw); }
+  .video-lightbox-inner.instagram { width: min(calc(78vh * 9 / 14), 92vw); width: min(calc(78dvh * 9 / 14), 92vw); }
+}
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 @media (max-width: 900px) { nav { padding: 0 1.5rem; } section { padding: 0.8rem 1.5rem 2.5rem; } .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; } footer { padding: 1.5rem; } }
@@ -372,7 +384,7 @@ gtag('config', 'G-R3WFVGB31J');
 
 
       <div class="gear">
-        <div class="gear-row"><span class="gear-label">Matériel</span><span class="gear-value">DJI Mini 4 Pro · DJI Osmo Action 5 Pro · Lumix GX9</span></div>
+        <div class="gear-row"><span class="gear-label">Matériel</span><span class="gear-value">Sony Alpha 7 IV + Sigma 24-70 mm f/2.8 · DJI Mini 4 Pro · DJI Osmo Action 5 Pro</span></div>
         <div class="gear-row"><span class="gear-label">Post-production</span><span class="gear-value">DaVinci Resolve et Adobe Lightroom · étalonnage et retouche</span></div>
         <div class="gear-row"><span class="gear-label">Zone</span><span class="gear-value">Bordeaux et Sud-Ouest, jusqu'aux Pyrénées · déplacements sur devis</span></div>
       </div>
