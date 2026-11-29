@@ -128,7 +128,7 @@ def head(cfg, titre, desc, canonical, extra_css=''):
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="Jérém — Photographie & Nature">
+<meta property="og:site_name" content="Jérém — Photographe &amp; pilote de drone à Bordeaux">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(titre)}">
 <meta name="twitter:description" content="{esc(desc)}">
@@ -206,36 +206,60 @@ def page_accueil(cfg):
     for m in manquants:
         print(f"  ! accueil: {m} n'appartient a aucun album -> ignoree")
 
+    U = s['url']
+    PERSON = {"@id": U + "/#jerem"}
+    vids = cfg.get('videos', [])
+    video_objs = []
+    for v in vids:
+        if v.get('source') != 'fichier':
+            continue
+        o = {"@type": "VideoObject", "name": v.get('label', ''),
+             "description": f"{v.get('label', '')} — vidéo verticale de Jérém, photographe et pilote de drone à Bordeaux.",
+             "thumbnailUrl": f"{U}/{v['apercu']}" if v.get('apercu') else None,
+             "contentUrl": f"{U}/{v['id']}", "author": PERSON, "inLanguage": "fr"}
+        if v.get('date'):
+            o["uploadDate"] = v['date']
+        if v.get('instagram'):
+            o["sameAs"] = v['instagram']
+        video_objs.append({k: x for k, x in o.items() if x is not None})
     ev = cfg['evenements']
     schema = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "ProfilePage", "mainEntity": {"@id": s['url'] + "/#jerem"}},
-            {"@type": "Person", "@id": s['url'] + "/#jerem", "name": "Jérém",
+            {"@type": "WebSite", "@id": U + "/#site", "url": U, "name": "Jérém",
+             "alternateName": "Jérém — Photographe & pilote de drone à Bordeaux",
+             "inLanguage": "fr-FR", "publisher": PERSON},
+            {"@type": "ProfilePage", "mainEntity": PERSON},
+            {"@type": "Person", "@id": U + "/#jerem", "name": "Jérém",
              "alternateName": "jeremjour",
-             "description": "Photographe et vidéaste drone — nature, paysages et Pyrénées. Basé à Bordeaux, Nouvelle-Aquitaine.",
-             "url": s['url'], "image": s['url'] + "/preview.jpg",
+             "description": "Photographe et pilote de drone à Bordeaux — nature, paysages, Pyrénées et événementiel.",
+             "url": U, "image": U + "/preview.jpg",
              "sameAs": ["https://www.instagram.com/jeremjour", "https://www.instagram.com/jeremjour.live"],
-             "jobTitle": "Photographe & Vidéaste Drone",
-             "knowsAbout": ["Photographie de nature", "Photographie de paysage", "Vidéo par drone",
-                            "Reportage événementiel", "Pyrénées", "Islande"],
+             "jobTitle": "Photographe & pilote de drone",
+             "knowsAbout": ["Photographie de nature", "Photographie de paysage", "Photographie d'événements",
+                            "Vidéo par drone", "Prise de vue aérienne", "Photographie immobilière",
+                            "Photographie touristique", "Pyrénées", "Sud-Ouest"],
              "address": {"@type": "PostalAddress", "addressLocality": "Bordeaux",
                          "addressRegion": "Nouvelle-Aquitaine", "addressCountry": "FR"}},
-            {"@type": "ProfessionalService", "@id": s['url'] + "/#service",
-             "name": "Jérém — Photographie & Drone", "founder": {"@id": s['url'] + "/#jerem"},
-             "url": s['url'], "image": s['url'] + "/preview.jpg",
+            {"@type": "ProfessionalService", "@id": U + "/#service",
+             "name": "Jérém — Photographe & pilote de drone à Bordeaux", "founder": PERSON,
+             "description": "Photographe et pilote de drone déclaré DGAC à Bordeaux : photo et vidéo aériennes, paysages, événementiel, immobilier et tourisme.",
+             "url": U, "image": U + "/preview.jpg",
              "email": "jeremjour.drone@gmail.com", "priceRange": "$$",
+             "sameAs": ["https://www.instagram.com/jeremjour"],
              "address": {"@type": "PostalAddress", "addressLocality": "Bordeaux",
                          "addressRegion": "Nouvelle-Aquitaine", "addressCountry": "FR"},
-             "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in
-                            ["Gironde", "Landes", "Pyrénées-Atlantiques", "Nouvelle-Aquitaine"]],
+             "geo": {"@type": "GeoCoordinates", "latitude": 44.837789, "longitude": -0.57918},
+             "areaServed": [{"@type": "City", "name": "Bordeaux"}] +
+                           [{"@type": "AdministrativeArea", "name": n} for n in
+                            ["Gironde", "Landes", "Pyrénées-Atlantiques", "Hautes-Pyrénées", "Nouvelle-Aquitaine"]],
              "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Prestations", "itemListElement": [
                  {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
                  ["Photographie de nature et de paysage", "Reportage photo et vidéo d'événements",
+                  "Vidéo et photo aériennes par drone",
                   "Prises de vue aériennes immobilier et tourisme"]]}}
-        ]}
+        ] + video_objs}
 
-    vids = cfg.get('videos', [])
     vid_html = ('<div class="empty-note">Vidéo à venir</div>' if not vids else ''.join(
         f'<div class="video-item {"portrait" if v.get("format")=="portrait" else "landscape"}" '
         f'data-apercu="{("/"+v["apercu"]) if v.get("apercu") else ""}" data-instagram="{v.get("instagram","")}" onclick="openVideoLightbox(\'{v["id"]}\',\'{v.get("source","youtube")}\',this)">'
@@ -248,7 +272,7 @@ def page_accueil(cfg):
     html += f'''
 {nav(None, 0)}
 <section id="photos">
-  <h1 class="sr-only">Jérém — Photographe &amp; Pilote Drone</h1>
+  <h1 class="sr-only">Jérém — Photographe &amp; pilote de drone à Bordeaux</h1>
   <div class="gallery-grid">{grid(sel, 'PHOTOS')}</div>
   <div class="albums-cta"><a class="cta-albums" href="/albums/">Voir les albums</a></div>
 </section>
@@ -267,9 +291,9 @@ def page_accueil(cfg):
 {FORM_MODAL}
 {FOOTER}
 {LIGHTBOX}
-<div class="video-lightbox" id="video-lightbox">
-  <button class="lightbox-close" onclick="closeVideoLightbox()" aria-label="Fermer">&#10005;</button>
-  <div class="video-lightbox-inner" id="vlb-inner"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button><a class="vlb-insta" id="vlb-insta" href="#" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" aria-label="Voir sur Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a></div></div>
+<div class="video-lightbox" id="video-lightbox" onclick="closeVideoLightbox()">
+  <button class="lightbox-close" onclick="event.stopPropagation();closeVideoLightbox()" aria-label="Fermer">&#10005;</button>
+  <div class="video-lightbox-inner" id="vlb-inner" onclick="event.stopPropagation()"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button><a class="vlb-insta" id="vlb-insta" href="#" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" aria-label="Voir sur Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a></div></div>
 </div>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, indent=1)}</script>
 <script>
@@ -338,13 +362,13 @@ def page_albums_index(cfg):
       <div class="album-cover"><img src="/{thumb(a['couverture'])}" alt="{esc(a['titre'])} — {esc(a['sous_titre'])}" width="500" height="667" loading="lazy"></div>
       <div class="album-meta"><h2>{esc(a['titre'])}</h2><span class="album-sub">{esc(a['sous_titre'])}</span><span class="album-count">{len(a['photos'])} photos</span></div>
     </a>''')
-    desc = "Albums photo de Jérém : Islande, Hautes-Pyrénées, Monténégro et Croatie. Paysages, reliefs et lumières, au sol comme par drone."
+    desc = "Albums photo de Jérém, photographe et pilote de drone à Bordeaux : Islande, Hautes-Pyrénées, Monténégro, Croatie. Au sol comme par drone."
     schema = {"@context": "https://schema.org", "@type": "CollectionPage",
               "name": "Albums", "description": desc, "url": s['url'] + '/albums/',
               "hasPart": [{"@type": "ImageGallery", "name": a['titre'],
                            "description": a['description'],
                            "url": f"{s['url']}/albums/{a['slug']}/"} for a in cfg['albums']]}
-    html = head(cfg, "Albums — Jérém | jeremjour.com", desc, s['url'] + '/albums/')
+    html = head(cfg, "Albums — Jérém, photographe et drone à Bordeaux", desc, s['url'] + '/albums/')
     html += f'''
 {nav('albums', 2)}
 <section class="page">
@@ -362,10 +386,16 @@ def page_albums_index(cfg):
 def page_album(cfg, a):
     s = cfg['site']
     titre = a.get('titre_page') or f"{a['titre']} — Albums | Jérém"
-    schema = {"@context": "https://schema.org", "@type": "ImageGallery",
-              "name": a['titre'], "description": a['description'],
-              "url": f"{s['url']}/albums/{a['slug']}/",
-              "image": [f"{s['url']}/{p['src']}" for p in a['photos']]}
+    U = s['url']
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ImageGallery", "name": a['titre'], "description": a['description'],
+         "url": f"{U}/albums/{a['slug']}/", "inLanguage": "fr",
+         "author": {"@type": "Person", "name": "Jérém", "url": U},
+         "image": [f"{U}/{p['src']}" for p in a['photos']]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": U + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Albums", "item": U + "/albums/"},
+            {"@type": "ListItem", "position": 3, "name": a['titre'], "item": f"{U}/albums/{a['slug']}/"}]}]}
     html = head(cfg, titre, a['description'], f"{s['url']}/albums/{a['slug']}/")
     html += f'''
 {nav('albums', 2)}
@@ -391,13 +421,18 @@ activeGal=GAL;
 def sitemap(cfg):
     s = cfg['site']
     today = datetime.date.today().isoformat()
-    urls = [(s['url'] + '/', '1.0', 'monthly'), (s['url'] + '/albums/', '0.9', 'monthly')]
-    urls += [(f"{s['url']}/albums/{a['slug']}/", '0.8', 'monthly') for a in cfg['albums']]
+    index = {p['src']: p for a in cfg['albums'] for p in a['photos']}
+    accueil = [src for src in cfg['accueil']['selection'] if src in index] + [e['src'] for e in cfg['evenements']]
+    urls = [(s['url'] + '/', '1.0', 'monthly', accueil), (s['url'] + '/albums/', '0.9', 'monthly', [a['couverture'] for a in cfg['albums']])]
+    urls += [(f"{s['url']}/albums/{a['slug']}/", '0.8', 'monthly', [p['src'] for p in a['photos']]) for a in cfg['albums']]
+    def imgs(lst):
+        return ''.join(f"    <image:image><image:loc>{s['url']}/{src}</image:loc></image:image>\n" for src in lst)
     body = ''.join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n"
-        f"    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>\n"
-        for u, p, c in urls)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
+        f"    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n{imgs(im)}  </url>\n"
+        for u, p, c, im in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + body + '</urlset>\n')
 
 
 # ---------------------------------------------------------------- main

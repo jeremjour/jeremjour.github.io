@@ -2,8 +2,8 @@
   "_lisez_moi": "Seul fichier a modifier pour ajouter des photos ou un album. Relancer ensuite: python3 build.py",
   "site": {
     "url": "https://jeremjour.com",
-    "titre": "Jérém — Photographie & Nature | jeremjour.com",
-    "description": "Photographe et pilote de drone déclaré DGAC à Bordeaux. Paysages et nature du Sud-Ouest et des Pyrénées. Reportage événementiel.",
+    "titre": "Photographe & pilote de drone à Bordeaux — Jérém",
+    "description": "Photographe et pilote de drone déclaré DGAC à Bordeaux. Photo et vidéo aérienne, paysages du Sud-Ouest et des Pyrénées, événementiel. Devis sur demande.",
     "analytics": "G-R3WFVGB31J",
     "formspree": "maewazkq"
   },
@@ -137,7 +137,7 @@
           "alt": "Dubrovnik, Croatie"
         }
       ],
-      "titre_page": "Dubrovnik, Croatie — Photographie & Vidéo Drone | Jérém"
+      "titre_page": "Dubrovnik, Croatie — Photographie de voyage | Jérém"
     },
     {
       "slug": "saint-lary",
