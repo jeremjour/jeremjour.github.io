@@ -127,6 +127,14 @@ footer span { font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 0.
 .video-lightbox-ratio video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: none; display: none; background: #000; }
 .vlb-son { display: none; position: absolute; top: 16px; right: 16px; z-index: 4; padding: 0; border: none; background: none; cursor: pointer; color: #fff; line-height: 0; opacity: 0.85; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); transition: opacity 0.25s; }
 .vlb-son:hover { opacity: 1; }
+.vlb-vol { display: none; position: absolute; top: 16px; right: 50px; z-index: 4; width: 84px; height: 22px; margin: 0; padding: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); --p: 50%; }
+.vlb-vol:focus { outline: none; }
+.vlb-vol::-webkit-slider-runnable-track { height: 1px; background: linear-gradient(to right, #fff var(--p), rgba(255,255,255,0.35) var(--p)); }
+.vlb-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; margin-top: -4.5px; border-radius: 50%; background: #fff; border: none; }
+.vlb-vol::-moz-range-track { height: 1px; background: rgba(255,255,255,0.35); }
+.vlb-vol::-moz-range-progress { height: 1px; background: #fff; }
+.vlb-vol::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #fff; border: none; }
+@media (hover: hover) and (pointer: fine) { .vlb-vol.show { display: block; } }
 .vlb-son svg { display: block; }
 .vlb-insta { display: none; position: absolute; bottom: 16px; right: 16px; z-index: 4; padding: 0; line-height: 0; color: #fff; opacity: 0.85; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); transition: opacity 0.25s; }
 .vlb-insta:hover { opacity: 1; }
