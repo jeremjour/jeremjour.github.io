@@ -348,7 +348,7 @@ function openVideoLightbox(id,source,item){{if(!id)return;clearTimeout(VLB_T);
     ifr.style.display='none'; ifr.removeAttribute('src');
     vid.style.display='block'; son.style.display='flex';
     vid.muted=false; try{{vid.volume=0.5;}}catch(e){{}} VOL_LAST=0.5; majSon();
-    vid.classList.remove('pret'); vid.removeAttribute('poster'); var deb=document.getElementById('vlb-debut'),vu=function(){{if(vid.hasAttribute('src'))vid.classList.add('pret');}};
+    vid.classList.remove('pret'); vid.removeAttribute('poster'); var deb=document.getElementById('vlb-debut'),vu=function(){{if(vid.hasAttribute('src')){{vid.classList.add('pret');rat.classList.add('lance');}}}};
     if(item.dataset.debut){{deb.src=item.dataset.debut;deb.style.display='block';}}else{{deb.removeAttribute('src');deb.style.display='none';}}
     vid.onplaying=function(){{if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(vu);setTimeout(vu,vid.requestVideoFrameCallback?250:60);}};
     vid.src='/'+id; vid.currentTime=0;
