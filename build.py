@@ -198,6 +198,12 @@ def grid(items, gal_var):
 
 # ---------------------------------------------------------------- pages
 
+def debut(v):
+    """Première image de la vidéo (videos/xxx-debut.avif), affichée le temps que la lecture démarre."""
+    f = os.path.splitext(v['id'])[0] + '-debut.avif'
+    return '/' + f if v.get('source') == 'fichier' and os.path.exists(f) else ''
+
+
 def page_accueil(cfg):
     s = cfg['site']
     index = {p['src']: p for a in cfg['albums'] for p in a['photos']}
@@ -262,7 +268,7 @@ def page_accueil(cfg):
 
     vid_html = ('<div class="empty-note">Vidéo à venir</div>' if not vids else ''.join(
         f'<div class="video-item {"portrait" if v.get("format")=="portrait" else "landscape"}" '
-        f'data-apercu="{("/"+v["apercu"]) if v.get("apercu") else ""}" data-instagram="{v.get("instagram","")}" onclick="openVideoLightbox(\'{v["id"]}\',\'{v.get("source","youtube")}\',this)">'
+        f'data-apercu="{("/"+v["apercu"]) if v.get("apercu") else ""}" data-debut="{debut(v)}" data-instagram="{v.get("instagram","")}" onclick="openVideoLightbox(\'{v["id"]}\',\'{v.get("source","youtube")}\',this)">'
         + (f'<img src="/{v["apercu"]}" alt="{esc(v.get("label",""))}" loading="lazy">' if v.get("apercu") else '')
         + f'<div class="video-inner">'
         f'<div class="video-play"><svg width="14" height="14" viewBox="0 0 14 14" fill=\"#111110\"><polygon points="3,1 13,7 3,13"/></svg></div>'
@@ -293,7 +299,7 @@ def page_accueil(cfg):
 {LIGHTBOX}
 <div class="video-lightbox" id="video-lightbox" onmousedown="this._d=event.target" onclick="if(this._d===this&&event.target===this)closeVideoLightbox()">
   <button class="lightbox-close" onclick="event.stopPropagation();closeVideoLightbox()" aria-label="Fermer">&#10005;</button>
-  <div class="video-lightbox-inner" id="vlb-inner" onclick="event.stopPropagation()"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button><input type="range" class="vlb-vol" id="vlb-vol" min="0" max="1" step="0.01" value="0.5" aria-label="Volume" oninput="reglerVolume(this.value)" onmouseenter="montrerVolume(true)" onmouseleave="montrerVolume()"><a class="vlb-insta" id="vlb-insta" href="#" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" aria-label="Voir sur Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a></div></div>
+  <div class="video-lightbox-inner" id="vlb-inner" onclick="event.stopPropagation()"><div class="video-lightbox-ratio" id="vlb-ratio"><iframe id="vlb-iframe" allow="autoplay; encrypted-media" allowfullscreen></iframe><img class="vlb-debut" id="vlb-debut" alt=""><video id="vlb-video" playsinline loop muted preload="metadata"></video><button class="vlb-son" id="vlb-son" onclick="event.stopPropagation();basculerSon()" aria-label="Activer le son"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg></button><input type="range" class="vlb-vol" id="vlb-vol" min="0" max="1" step="0.01" value="0.5" aria-label="Volume" oninput="reglerVolume(this.value)" onmouseenter="montrerVolume(true)" onmouseleave="montrerVolume()"><a class="vlb-insta" id="vlb-insta" href="#" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" aria-label="Voir sur Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a></div></div>
 </div>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, indent=1)}</script>
 <script>
@@ -331,7 +337,8 @@ function basculerSon(){{var v=document.getElementById('vlb-video');if(!v)return;
   if(r&&window.matchMedia('(hover: hover) and (pointer: fine)').matches&&!r.classList.contains('show')){{montrerVolume();return;}}
   if(v.muted||v.volume===0){{v.muted=false;if(v.volume===0){{try{{v.volume=VOL_LAST;}}catch(e){{}}}}}}else{{VOL_LAST=v.volume||VOL_LAST;v.muted=true;}}
   majSon();montrerVolume();}}
-function openVideoLightbox(id,source,item){{if(!id)return;
+var VLB_T=null;
+function openVideoLightbox(id,source,item){{if(!id)return;clearTimeout(VLB_T);
   var ip=item.classList.contains('portrait'),inn=document.getElementById('vlb-inner'),rat=document.getElementById('vlb-ratio'),
       ifr=document.getElementById('vlb-iframe'),vid=document.getElementById('vlb-video'),son=document.getElementById('vlb-son'),insta=document.getElementById('vlb-insta');
   var ig=(source==='instagram'),loc=(source==='fichier');
@@ -341,17 +348,22 @@ function openVideoLightbox(id,source,item){{if(!id)return;
     ifr.style.display='none'; ifr.removeAttribute('src');
     vid.style.display='block'; son.style.display='flex';
     vid.muted=false; try{{vid.volume=0.5;}}catch(e){{}} VOL_LAST=0.5; majSon();
-    vid.classList.remove('pret'); vid.removeAttribute('poster'); vid.onplaying=function(){{vid.classList.add('pret');}};
+    vid.classList.remove('pret'); vid.removeAttribute('poster'); var deb=document.getElementById('vlb-debut'),vu=function(){{if(vid.hasAttribute('src'))vid.classList.add('pret');}};
+    if(item.dataset.debut){{deb.src=item.dataset.debut;deb.style.display='block';}}else{{deb.removeAttribute('src');deb.style.display='none';}}
+    vid.onplaying=function(){{if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(vu);setTimeout(vu,vid.requestVideoFrameCallback?250:60);}};
     vid.src='/'+id; vid.currentTime=0;
     if(item.dataset.instagram){{insta.href=item.dataset.instagram;insta.style.display='flex';}}else{{insta.style.display='none';}}
     var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){{vid.muted=true;majSon();var p2=vid.play();if(p2&&p2.catch)p2.catch(function(){{if(vid.hasAttribute('src'))vid.classList.add('pret');}});}});
   }} else {{
     vid.style.display='none'; vid.pause(); vid.removeAttribute('src');
-    son.style.display='none'; insta.style.display='none'; ifr.style.display='block';
+    son.style.display='none'; insta.style.display='none'; ifr.style.display='block'; document.getElementById('vlb-debut').style.display='none';
     ifr.src=ig?('https://www.instagram.com/reel/'+id+'/embed'):('https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1');
   }}
+  var sb=window.innerWidth-document.documentElement.clientWidth;if(sb>0)document.body.style.paddingRight=sb+'px';
   document.getElementById('video-lightbox').classList.add('active');document.body.style.overflow='hidden';}}
-function closeVideoLightbox(){{document.getElementById('video-lightbox').classList.remove('active');document.getElementById('vlb-iframe').removeAttribute('src');var v=document.getElementById('vlb-video');if(v){{v.onplaying=null;v.classList.remove('pret');v.pause();v.removeAttribute('src');v.load();}}var r=document.getElementById('vlb-vol');if(r)r.classList.remove('show');clearTimeout(VOL_T);document.body.style.overflow='';}}
+function closeVideoLightbox(){{var L=document.getElementById('video-lightbox');if(!L.classList.contains('active'))return;L.classList.remove('active');var v=document.getElementById('vlb-video');v.onplaying=null;v.pause();
+  clearTimeout(VLB_T);VLB_T=setTimeout(function(){{document.getElementById('vlb-iframe').removeAttribute('src');v.classList.remove('pret');v.removeAttribute('src');v.load();}},360);var r=document.getElementById('vlb-vol');if(r)r.classList.remove('show');clearTimeout(VOL_T);document.body.style.overflow='';document.body.style.paddingRight='';}}
+(function(){{var g=document.querySelector('.video-grid');if(!g||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(e){{if(!e.some(function(x){{return x.isIntersecting;}}))return;o.disconnect();g.querySelectorAll('[data-debut]').forEach(function(i){{if(i.dataset.debut)(new Image()).src=i.dataset.debut;}});}});o.observe(g);}})();
 document.addEventListener('keydown',function(e){{if(e.key==='Escape')closeVideoLightbox();}});
 (function(){{
   var h=(location.hash||'').replace('#','');
