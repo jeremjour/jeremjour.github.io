@@ -341,16 +341,17 @@ function openVideoLightbox(id,source,item){{if(!id)return;
     ifr.style.display='none'; ifr.removeAttribute('src');
     vid.style.display='block'; son.style.display='flex';
     vid.muted=false; try{{vid.volume=0.5;}}catch(e){{}} VOL_LAST=0.5; majSon();
-    vid.src='/'+id; vid.currentTime=0; if(item.dataset.apercu){{vid.setAttribute('poster',item.dataset.apercu);}}else{{vid.removeAttribute('poster');}}
+    vid.classList.remove('pret'); vid.removeAttribute('poster'); vid.onplaying=function(){{vid.classList.add('pret');}};
+    vid.src='/'+id; vid.currentTime=0;
     if(item.dataset.instagram){{insta.href=item.dataset.instagram;insta.style.display='flex';}}else{{insta.style.display='none';}}
-    var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){{vid.muted=true;majSon();var p2=vid.play();if(p2&&p2.catch)p2.catch(function(){{}});}});
+    var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){{vid.muted=true;majSon();var p2=vid.play();if(p2&&p2.catch)p2.catch(function(){{if(vid.hasAttribute('src'))vid.classList.add('pret');}});}});
   }} else {{
     vid.style.display='none'; vid.pause(); vid.removeAttribute('src');
     son.style.display='none'; insta.style.display='none'; ifr.style.display='block';
     ifr.src=ig?('https://www.instagram.com/reel/'+id+'/embed'):('https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1');
   }}
   document.getElementById('video-lightbox').classList.add('active');document.body.style.overflow='hidden';}}
-function closeVideoLightbox(){{document.getElementById('video-lightbox').classList.remove('active');document.getElementById('vlb-iframe').removeAttribute('src');var v=document.getElementById('vlb-video');if(v){{v.pause();v.removeAttribute('src');v.load();}}var r=document.getElementById('vlb-vol');if(r)r.classList.remove('show');clearTimeout(VOL_T);document.body.style.overflow='';}}
+function closeVideoLightbox(){{document.getElementById('video-lightbox').classList.remove('active');document.getElementById('vlb-iframe').removeAttribute('src');var v=document.getElementById('vlb-video');if(v){{v.onplaying=null;v.classList.remove('pret');v.pause();v.removeAttribute('src');v.load();}}var r=document.getElementById('vlb-vol');if(r)r.classList.remove('show');clearTimeout(VOL_T);document.body.style.overflow='';}}
 document.addEventListener('keydown',function(e){{if(e.key==='Escape')closeVideoLightbox();}});
 (function(){{
   var h=(location.hash||'').replace('#','');
