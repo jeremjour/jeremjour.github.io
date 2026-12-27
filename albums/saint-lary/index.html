@@ -137,6 +137,7 @@ footer span { font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 0.
 .video-lightbox-ratio::before { content: ''; position: absolute; z-index: 1; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; opacity: 0; }
 .video-lightbox.active .video-lightbox-ratio::before { animation: vlb-tourne 0.9s linear infinite, vlb-attente 0.3s ease 0.9s forwards; }
 .video-item, .vlb-son, .vlb-insta, .video-lightbox .lightbox-close { -webkit-tap-highlight-color: transparent; }
+#video-lightbox .video-lightbox-ratio.lance::before { animation: none; opacity: 0; }
 @keyframes vlb-tourne { to { transform: rotate(360deg); } }
 @keyframes vlb-attente { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .video-lightbox-inner { transform: none; transition: none; } }
