@@ -4,6 +4,17 @@ Tout se fait sur github.com, dans le navigateur. Rien à installer.
 
 ---
 
+## Avant d'envoyer : la colo Jeremjour
+
+Toutes les images du site ont la même identité. Dans Lightroom, sur chaque photo :
+
+1. `JEREMJOUR 0 - Base RAW` (garde ton recadrage), puis **Auto** (exposition)
+2. Neige : température 5700 à 6000, et éclaircir d'environ +0,45 si la neige paraît grise
+3. Le look : `JEREMJOUR 1 - Soleil et ete`, `2 - Neige et ski` ou `3 - Temps gris et brume` (JPEG : `Base JPEG` puis `4 - Photos JPEG`)
+4. Exporter : clic droit → Exporter → **`JEREMJOUR Site web`** (AVIF, 1500 × 2000)
+
+---
+
 ## Cas 1 — Ajouter des photos à un album existant
 
 **C'est tout ce qu'il y a à faire :**
